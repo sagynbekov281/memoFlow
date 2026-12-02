@@ -1,0 +1,37 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: language-notebook-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-haiku-5-5
+      - key: STT_API_KEY
+        sync: false
+      - key: STT_BASE_URL
+        value: https://api.openai.com/v1
+      - key: STT_MODEL
+        value: whisper-1
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: AI_DAILY_LIMIT
+        value: 200
+      - key: STT_DAILY_LIMIT
+        value: 60

@@ -1,0 +1,12 @@
+{
+  "name": "language-notebook",
+  "private": true,
+  "description": "Language Notebook: бэкенд (Node.js + MongoDB) и мобильное приложение (Expo)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix mobile install",
+    "backend": "npm --prefix backend run dev",
+    "mobile": "npm --prefix mobile run start",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix mobile run typecheck",
+    "test": "npm --prefix backend test"
+  }
+}
